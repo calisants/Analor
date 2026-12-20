@@ -1,0 +1,55 @@
+/* =====================================================================
+   Analor: ajuste leve inspirado na prancha de interface.
+   Mantém as paletas, os desenhos de fundo e os tokens do app
+   (--bg, --surface, --ink, --muted, --line, --keep). Só acrescenta:
+   1) cor por grupo de módulos (espectros e bancada);
+   2) cartões do Início com borda fina e cantos de 12px;
+   3) sem sombras pesadas nos elementos antigos.
+   ===================================================================== */
+.analor-app {
+  --accent-spectra: #0f766e;
+  --accent-bench: #047857;
+  --radius-card: 12px;
+  --mix-lift: 0%;
+}
+.analor-app[data-theme="dark"] { --mix-lift: 45%; }
+@media (prefers-color-scheme: dark) {
+  .analor-app:not([data-theme="light"]) { --mix-lift: 45%; }
+}
+
+/* 1) Cor por grupo: Analin/Anamass/Anamag = espectros; Anaquim/Analab = bancada.
+      Vale na página aberta, nos cartões do Início e nos botões do menu.
+      O restante continua com a cor da paleta escolhida. */
+.analor-app.analor-app.analor-app.analor-app:is([data-modulo="analin"],[data-modulo="anamass"],[data-modulo="anamag"]),
+.analor-app :is([data-m="analin"],[data-m="anamass"],[data-m="anamag"]) {
+  --keep: color-mix(in srgb, var(--accent-spectra), #ffffff var(--mix-lift));
+  --focus: var(--keep);
+  --keep-soft: color-mix(in srgb, var(--accent-spectra) 14%, var(--surface));
+}
+.analor-app.analor-app.analor-app.analor-app:is([data-modulo="anaquim"],[data-modulo="analab"]),
+.analor-app :is([data-m="anaquim"],[data-m="analab"]) {
+  --keep: color-mix(in srgb, var(--accent-bench), #ffffff var(--mix-lift));
+  --focus: var(--keep);
+  --keep-soft: color-mix(in srgb, var(--accent-bench) 14%, var(--surface));
+}
+
+/* 2) Cartões do Início */
+.analor-app .ident .inicio__cartao {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.analor-app .ident .inicio__cartao:hover { border-color: var(--keep); }
+
+/* 3) Sem sombras pesadas */
+.analor-app .elementos__body--elemento button,
+.analor-app .grupo_funcional__body .ecgf .dropdown,
+.analor-app .resultados__lista--item-expandivel .col-2 .container-img,
+.analor-app .ident__chips button,
+.analor-app .ident__trio button,
+.analor-app .ident__lista li,
+.analor-app .submit_btn_container button:hover {
+  box-shadow: none;
+}
+.analor-app .aparencia__corpo { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
