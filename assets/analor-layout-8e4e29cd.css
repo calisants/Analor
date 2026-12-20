@@ -1,0 +1,238 @@
+/* =====================================================================
+   Analor: layout da prancha de interface, feito com os tokens do app
+   (--bg, --surface, --ink, --muted, --line, --keep, --keep-soft, --u).
+   Paletas, desenhos de fundo e ícone do IFRJ continuam os do app.
+   ===================================================================== */
+.analor-app {
+  --accent-spectra: #0f766e;
+  --accent-bench: #047857;
+  --accent-about: #475569;
+  --raio: calc(1.2 * var(--u, 1rem));
+  --clarear: 0%;
+}
+.analor-app[data-theme="dark"] { --clarear: 45%; }
+@media (prefers-color-scheme: dark) {
+  .analor-app:not([data-theme="light"]) { --clarear: 45%; }
+}
+
+/* Cor por grupo de módulos (página aberta, cartões e menu) */
+.analor-app.analor-app.analor-app.analor-app:is([data-modulo="analin"],[data-modulo="anamass"],[data-modulo="anamag"]),
+.analor-app :is([data-m="analin"],[data-m="anamass"],[data-m="anamag"]) {
+  --keep: color-mix(in srgb, var(--accent-spectra), #ffffff var(--clarear));
+  --focus: var(--keep);
+  --keep-soft: color-mix(in srgb, var(--accent-spectra) 14%, var(--surface));
+}
+.analor-app.analor-app.analor-app.analor-app:is([data-modulo="anaquim"],[data-modulo="analab"]),
+.analor-app :is([data-m="anaquim"],[data-m="analab"]) {
+  --keep: color-mix(in srgb, var(--accent-bench), #ffffff var(--clarear));
+  --focus: var(--keep);
+  --keep-soft: color-mix(in srgb, var(--accent-bench) 14%, var(--surface));
+}
+.analor-app :is([data-m="sobre"],[data-m="creditos"]).inicio__cartao {
+  --keep: color-mix(in srgb, var(--accent-about), #ffffff var(--clarear));
+  --keep-soft: color-mix(in srgb, var(--accent-about) 12%, var(--surface));
+}
+
+/* ---------- Cabeçalho: marca, menu e Aparência numa linha ---------- */
+.analor-app .topo {
+  display: flex;
+  align-items: center;
+  gap: calc(1.2 * var(--u, 1rem));
+  padding: calc(.9 * var(--u, 1rem)) 2.4rem;
+  border-bottom: 2px solid var(--keep-soft);
+}
+.analor-app .topo .topo__linha { display: contents; }
+.analor-app .topo .topo__marca { order: 1; flex-shrink: 0; font-size: calc(2 * var(--u, 1rem)); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.analor-app .topo .topo__marca img { width: calc(2.8 * var(--u, 1rem)); height: calc(2.8 * var(--u, 1rem)); }
+.analor-app .topo .topo__modo { order: 3; }
+.analor-app .topo .aparencia { order: 4; flex-shrink: 0; }
+.analor-app .topo .topo__nav {
+  order: 2;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  gap: calc(.2 * var(--u, 1rem));
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.analor-app .topo .topo__link {
+  min-height: calc(3.2 * var(--u, 1rem));
+  padding: calc(.3 * var(--u, 1rem)) calc(.8 * var(--u, 1rem));
+  border: 0;
+  border-radius: calc(.6 * var(--u, 1rem));
+  background: transparent;
+  color: var(--muted);
+  font-size: calc(1.35 * var(--u, 1rem));
+  font-weight: 500;
+}
+.analor-app .topo .topo__link:hover { background: var(--bg); color: var(--ink); border-color: transparent; }
+.analor-app .topo .topo__link.ativo { background: var(--keep-soft); color: var(--keep); border-color: transparent; font-weight: 600; }
+.analor-app .topo .topo__link--fora { border: 0; color: var(--keep); font-weight: 600; }
+.analor-app .topo .topo__link--fora::after { content: " ↗"; }
+.analor-app .topo .topo__sep { height: calc(1.6 * var(--u, 1rem)); margin: 0 calc(.6 * var(--u, 1rem)); }
+
+/* Telas estreitas: menu desce para a segunda linha e rola de lado */
+@media (max-width: 1100px) {
+  .analor-app .topo { flex-wrap: wrap; padding: calc(.8 * var(--u, 1rem)) 1.2rem; }
+  .analor-app .topo .topo__marca { margin-right: auto; }
+  .analor-app .topo .topo__nav { order: 5; flex-basis: 100%; justify-content: flex-start; padding-bottom: calc(.2 * var(--u, 1rem)); }
+}
+
+/* ---------- Início ---------- */
+.analor-app .ident.inicio { display: flex; flex-direction: column; gap: calc(2.2 * var(--u, 1rem)); padding-top: calc(2.2 * var(--u, 1rem)); }
+
+/* Faixa de boas-vindas */
+.analor-app .ident .inicio__topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: calc(2 * var(--u, 1rem));
+  align-items: center;
+  padding: calc(2 * var(--u, 1rem)) calc(2.4 * var(--u, 1rem));
+  background: var(--keep-soft);
+  border: 1px solid color-mix(in srgb, var(--keep) 30%, var(--surface));
+  border-radius: var(--raio);
+}
+.analor-app .ident .inicio__topo > * { grid-column: 1; }
+.analor-app .ident .inicio__topo h2 { margin: 0; font-size: calc(2.4 * var(--u, 1rem)); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); }
+.analor-app .ident .inicio__topo p { margin: calc(.6 * var(--u, 1rem)) 0 calc(1.2 * var(--u, 1rem)); font-size: calc(1.5 * var(--u, 1rem)); color: var(--muted); line-height: 1.45; }
+.analor-app .ident .inicio__topo::before,
+.analor-app .ident .inicio__topo::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  place-self: center;
+}
+.analor-app .ident .inicio__topo::before {
+  width: calc(7.2 * var(--u, 1rem)); height: calc(7.2 * var(--u, 1rem));
+  border-radius: var(--raio);
+  border: 1px solid color-mix(in srgb, var(--keep) 30%, var(--surface));
+  background: var(--surface);
+}
+.analor-app .ident .inicio__topo::after {
+  width: calc(3.6 * var(--u, 1rem)); height: calc(3.6 * var(--u, 1rem));
+  background: var(--keep);
+  -webkit-mask: var(--ico-frasco) center / contain no-repeat; mask: var(--ico-frasco) center / contain no-repeat;
+}
+@media (max-width: 600px) {
+  .analor-app .ident .inicio__topo::before, .analor-app .ident .inicio__topo::after { display: none; }
+}
+.analor-app .inicio__selos { display: flex; flex-wrap: wrap; gap: calc(.6 * var(--u, 1rem)); }
+.analor-app .inicio__selo {
+  display: inline-flex; align-items: center; gap: calc(.5 * var(--u, 1rem));
+  padding: calc(.3 * var(--u, 1rem)) calc(1 * var(--u, 1rem));
+  border-radius: 999px;
+  font-size: calc(1.25 * var(--u, 1rem)); font-weight: 600;
+  background: color-mix(in srgb, var(--keep) 16%, var(--surface));
+  color: var(--keep);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.analor-app .inicio__selo--ok { font-family: inherit; background: color-mix(in srgb, #059669 16%, var(--surface)); color: color-mix(in srgb, #059669 70%, var(--ink)); }
+.analor-app .inicio__selo--ok::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: #059669; }
+
+/* Títulos dos grupos: pequenos, em maiúsculas, com bolinha colorida */
+.analor-app .inicio__grupo h3 {
+  display: flex; align-items: center; gap: calc(.6 * var(--u, 1rem));
+  margin: 0 0 calc(.9 * var(--u, 1rem));
+  font-size: calc(1.2 * var(--u, 1rem)); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted);
+}
+.analor-app .inicio__grupo h3::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--keep); }
+.analor-app .inicio__grupo[aria-label="Ler espectros"] h3::before { background: color-mix(in srgb, var(--accent-spectra), #ffffff var(--clarear)); }
+.analor-app .inicio__grupo[aria-label="Na bancada"] h3::before { background: color-mix(in srgb, var(--accent-bench), #ffffff var(--clarear)); }
+.analor-app .inicio__grupo[aria-label="Sobre o app"] h3::before { background: var(--muted); }
+.analor-app .inicio__grupo[aria-label="Sobre o app"] { padding-top: calc(1.6 * var(--u, 1rem)); border-top: 1px solid var(--line); }
+
+/* Cartões: ícone colorido + título + texto */
+.analor-app .inicio__cartoes { gap: calc(1.1 * var(--u, 1rem)); }
+.analor-app .inicio__grupo[aria-label="Descobrir o composto"] .inicio__cartoes { grid-template-columns: minmax(0, 1fr); }
+.analor-app .inicio__grupo[aria-label="Ler espectros"] .inicio__cartoes { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(22 * var(--u, 1rem))), 1fr)); }
+.analor-app .inicio__grupo:is([aria-label="Na bancada"],[aria-label="Sobre o app"]) .inicio__cartoes { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(28 * var(--u, 1rem))), 1fr)); }
+
+.analor-app .ident .inicio__cartao {
+  display: grid;
+  grid-template-columns: calc(4.2 * var(--u, 1rem)) minmax(0, 1fr);
+  column-gap: calc(1.3 * var(--u, 1rem));
+  row-gap: calc(.3 * var(--u, 1rem));
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  align-content: start;
+  padding: calc(1.4 * var(--u, 1rem)) calc(1.5 * var(--u, 1rem));
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--raio);
+  box-shadow: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.analor-app .ident .inicio__cartao::before,
+.analor-app .ident .inicio__cartao::after {
+  content: "";
+  grid-column: 1; grid-row: 1 / span 2;
+  width: calc(4.2 * var(--u, 1rem)); height: calc(4.2 * var(--u, 1rem));
+}
+.analor-app .ident .inicio__cartao::before { border-radius: calc(1 * var(--u, 1rem)); background: var(--keep-soft); }
+.analor-app .ident .inicio__cartao::after {
+  background: var(--keep);
+  -webkit-mask: var(--ico) center / 48% no-repeat; mask: var(--ico) center / 48% no-repeat;
+}
+.analor-app .ident .inicio__cartao b { grid-column: 2; font-size: calc(1.55 * var(--u, 1rem)); font-weight: 700; color: var(--ink); }
+.analor-app .ident .inicio__cartao span { grid-column: 2; font-size: calc(1.3 * var(--u, 1rem)); color: var(--muted); line-height: 1.4; }
+.analor-app .ident .inicio__cartao:hover { border-color: color-mix(in srgb, var(--keep) 45%, var(--surface)); background: var(--surface); transform: translateY(-1px); }
+
+/* Descobrir: cartão em linha com seta no fim */
+.analor-app .ident [data-m="identificacao"].inicio__cartao { position: relative; padding-right: calc(4.6 * var(--u, 1rem)); }
+.analor-app .ident [data-m="identificacao"].inicio__cartao span::after {
+  content: ""; position: absolute; right: calc(1.6 * var(--u, 1rem)); top: 50%;
+  width: calc(1.8 * var(--u, 1rem)); height: calc(1.8 * var(--u, 1rem)); transform: translateY(-50%);
+  background: var(--keep);
+  -webkit-mask: var(--ico-seta) center / contain no-repeat; mask: var(--ico-seta) center / contain no-repeat;
+}
+/* Ler espectros: ícone em cima, texto embaixo */
+.analor-app .inicio__grupo[aria-label="Ler espectros"] .inicio__cartao { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+.analor-app .inicio__grupo[aria-label="Ler espectros"] .inicio__cartao::before,
+.analor-app .inicio__grupo[aria-label="Ler espectros"] .inicio__cartao::after { grid-row: 1; }
+.analor-app .inicio__grupo[aria-label="Ler espectros"] .inicio__cartao b { margin-top: calc(.6 * var(--u, 1rem)); }
+.analor-app .inicio__grupo[aria-label="Ler espectros"] .inicio__cartao :is(b, span) { grid-column: 1; }
+/* Sobre o app: cartões menores */
+.analor-app .inicio__grupo[aria-label="Sobre o app"] .inicio__cartao { grid-template-columns: calc(3.4 * var(--u, 1rem)) minmax(0, 1fr); align-items: center; padding: calc(1.1 * var(--u, 1rem)) calc(1.3 * var(--u, 1rem)); }
+.analor-app .inicio__grupo[aria-label="Sobre o app"] .inicio__cartao::before,
+.analor-app .inicio__grupo[aria-label="Sobre o app"] .inicio__cartao::after { width: calc(3.4 * var(--u, 1rem)); height: calc(3.4 * var(--u, 1rem)); }
+
+/* ---------- Identificação: grupos como uma lista única ---------- */
+.analor-app .ident__form .ident__grupo { border-radius: 0; margin: 0; border-top-width: 0; }
+.analor-app .ident__form .ident__grupo:first-of-type { border-top-width: 1px; border-radius: var(--raio) var(--raio) 0 0; }
+.analor-app .ident__form .ident__grupo:last-of-type { border-radius: 0 0 var(--raio) var(--raio); }
+.analor-app .ident__form .ident__grupo > summary b { font-size: calc(1.5 * var(--u, 1rem)); }
+.analor-app .ident__form .ident__grupo[open] > summary { background: var(--bg); }
+.analor-app .ident__form .ident__grupo > summary::after { content: "⌄"; transition: transform .18s ease; line-height: 1; }
+.analor-app .ident__form .ident__grupo[open] > summary::after { content: "⌄"; transform: rotate(180deg); }
+.analor-app .ident__res .ident__modo .ident__chips {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px;
+  border: 1px solid var(--line); border-radius: calc(.9 * var(--u, 1rem)); background: var(--bg);
+}
+.analor-app .ident__res .ident__modo .ident__chips button { border: 0; background: transparent; margin: 0; box-shadow: none; }
+.analor-app .ident__res .ident__modo .ident__chips button.active { background: var(--keep); color: var(--surface); }
+.analor-app .ident__lista li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--raio); box-shadow: none; }
+.analor-app .ident__lista li:first-child { background: var(--keep-soft); border-color: color-mix(in srgb, var(--keep) 30%, var(--surface)); }
+
+/* ---------- Sem sombras pesadas ---------- */
+.analor-app .elementos__body--elemento button,
+.analor-app .grupo_funcional__body .ecgf .dropdown,
+.analor-app .resultados__lista--item-expandivel .col-2 .container-img,
+.analor-app .ident__chips button,
+.analor-app .ident__trio button,
+.analor-app .submit_btn_container button:hover { box-shadow: none; }
+.analor-app .aparencia__corpo { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+
+/* Ícones dos cartões (mesmos desenhos da prancha) */
+.analor-app [data-m="identificacao"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E"); }
+.analor-app [data-m="analin"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='2 8 6 8 8 18 11 10 14 16 16 11 18 8 22 8'/%3E%3C/svg%3E"); }
+.analor-app [data-m="anamass"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='3' y1='20' x2='21' y2='20'/%3E%3Cline x1='6' y1='20' x2='6' y2='12'/%3E%3Cline x1='10' y1='20' x2='10' y2='5'/%3E%3Cline x1='14' y1='20' x2='14' y2='14'/%3E%3Cline x1='18' y1='20' x2='18' y2='8'/%3E%3C/svg%3E"); }
+.analor-app [data-m="anamag"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 18h3l1.5-10 1.5 10h2l2-14 2 14h2l1.5-7 1.5 7h3'/%3E%3C/svg%3E"); }
+.analor-app [data-m="anaquim"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 2v17.5a2.5 2.5 0 0 1-5 0V2'/%3E%3Cpath d='M8.5 2h7'/%3E%3Cpath d='M9.5 13h5'/%3E%3C/svg%3E"); }
+.analor-app [data-m="analab"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E"); }
+.analor-app [data-m="sobre"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='16' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12.01' y2='8'/%3E%3C/svg%3E"); }
+.analor-app [data-m="creditos"].inicio__cartao { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3C/svg%3E"); }
+.analor-app { --ico-frasco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2v7.31L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 9.31V2'/%3E%3Cpath d='M8.5 2h7'/%3E%3Cpath d='M7 16h10'/%3E%3C/svg%3E"); --ico-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3Cpolyline points='12 5 19 12 12 19'/%3E%3C/svg%3E"); }
